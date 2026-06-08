@@ -172,6 +172,7 @@ h1 {
     font-weight: bold;
 }
 /* شريط تبديل اللغة الثنائي المتمركز في المنتصف */
+/* شريط تبديل اللغة الثنائي المتمركز في المنتصف */
 .top-nav-bar {
     display: flex;
     align-items: center;
@@ -184,7 +185,37 @@ h1 {
     cursor: pointer;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     user-select: none;
-    direction: ltr !important; /* لثبات مكان الكلمات دائماً */
+    direction: rtl !important; /* 🌟 تم تعديلها لـ rtl لثبات العربية على اليمين دائماً */
 }
 
+/* خيارات اللغة داخل الشريط */
+.lang-option {
+    color: #88888e; /* لون رمادي خفيف للغة غير النشطة */
+    padding: 6px 20px; 
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    display: inline-block;
 }
+
+/* الفاصل بين الكلمتين */
+.lang-separator {
+    color: #44444a;
+    margin: 0 8px; 
+    font-weight: 300;
+}
+
+/* 🌟 الكود الناقص لإضاءة اللغة النشطة (العربية أو الإنجليزية) 🌟 */
+.lang-option.active {
+    background-color: #4a90e2 !important; /* خلفية زرقاء مميزة */
+    color: #ffffff !important; /* نص أبيض واضح */
+    box-shadow: 0 2px 6px rgba(74, 144, 226, 0.3);
+}
+
+/* تأثير الـ Hover على الكلمات غير النشطة */
+.top-nav-bar .lang-option:not(.active):hover {
+    color: #ffffff; 
+    background-color: rgba(255, 255, 255, 0.05); 
+}
+
