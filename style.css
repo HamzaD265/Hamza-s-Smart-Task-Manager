@@ -172,29 +172,35 @@ h1 {
     font-weight: bold;
 }
 
-/* التنسيق الجديد لزر اللغة ليتوسط الصفحة فوق الصندوق */
-.lang-switch-container {
+/* شريط تبديل اللغة المدمج والنظيف */
+.top-nav-bar {
     display: flex;
-    justify-content: center;
-    margin-bottom: 15px;
-    width: 100%;
+    align-items: center;
+    justify-content: center; /* لتوسيط الزر داخل الشريط */
+    background-color: #232329; /* خلفية غامقة مثل الصورة التي أرسلتها */
+    padding: 6px 12px;
+    border-radius: 30px; /* حواف دائرية بالكامل */
+    width: fit-content; /* يأخذ حجم الزر بدقة ليصبح مدمجاً */
+    margin: 0 auto 20px auto; /* لتوسيط الشريط بأكمله فوق صندوق المهام */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
-#lang-btn {
-    background-color: #4f4f56;
+/* زر تبديل اللغة ذو الإطار المنقط الأنيق */
+.nav-lang-btn {
+    background: transparent;
     color: #ffffff;
-    border: none;
-    padding: 8px 20px;
+    border: 2px dashed #4a90e2; /* إطار أزرق منقط جذاب */
+    padding: 5px 16px;
     border-radius: 20px;
-    cursor: pointer;
     font-weight: bold;
-    font-size: 14px;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
 
-#lang-btn:hover {
-    background-color: #63636c;
-    transform: translateY(-2px);
+.nav-lang-btn:hover {
+    background-color: rgba(74, 144, 226, 0.1);
+    border-style: solid; /* يتحول لإطار ثابت وناعم عند تمرير الماوس */
 }
+
 
