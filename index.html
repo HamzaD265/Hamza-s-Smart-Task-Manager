@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamza's Smart Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <h1>منظم المهام الذكي 🚀</h1>
+
+        <div class="task-form">
+            <input type="text" id="task-title" placeholder="عنوان المهمة الرئيسي...">
+            <textarea id="task-desc" placeholder="اكتب تفاصيل المهمة هنا..."></textarea>
+            
+            <div class="time-setter">
+                <label>اضبط مدة التايمر للعد التنازلي:</label>
+                <div style="display: flex; gap: 10px; direction: ltr;">
+                    <input type="number" id="task-hours" placeholder="ساعة" min="0" max="23" style="width: 70px; text-align: center;">
+                    <span style="color: white; font-size: 20px;">:</span>
+                    <input type="number" id="task-minutes" placeholder="دقيقة" min="0" max="59" style="width: 70px; text-align: center;">
+                </div>
+            </div>
+            
+            <button id="add-task-btn">إضافة المهمة المتقدمة</button>
+        </div>
+
+        <div class="status-bar">
+            <p>المهام المتبقية: <span id="task-count">0</span></p>
+        </div>
+
+        <div id="tasks-grid" class="tasks-grid"></div>
+    </div>
+
+    <audio id="alarm-sound" src="https://mixkit.co" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
