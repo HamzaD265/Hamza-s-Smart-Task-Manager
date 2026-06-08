@@ -184,28 +184,7 @@ h1 {
     cursor: pointer;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     user-select: none;
+    direction: ltr !important; /* لثبات مكان الكلمات دائماً */
 }
 
-/* خيارات اللغة داخل الشريط مع مساحة متباعدة مريحة */
-.lang-option {
-    color: #88888e; /* لون رمادي خفيف للغة غير النشطة */
-    padding: 6px 20px; /* زيادة المسافة لمنع الالتصاق تماماً */
-    border-radius: 20px;
-    font-weight: bold;
-    font-size: 14px;
-    transition: all 0.3s ease;
-    display: inline-block;
-}
-
-/* الفاصل بين الكلمتين */
-.lang-separator {
-    color: #44444a;
-    margin: 0 8px; /* زيادة المسافة حول الفاصل العمودي */
-    font-weight: 300;
-}
-
-/* تأثير الـ Hover على الكلمات غير النشطة ليكون ناعماً وعلى الكلمة بالكامل */
-.top-nav-bar .lang-option:not(.active):hover {
-    color: #ffffff; /* يتحول النص للأبيض الكامل عند مرور الماوس */
-    background-color: rgba(255, 255, 255, 0.05); /* خلفية خفيفة جداً تحدد مساحة الكلمة عند الـ hover */
 }
