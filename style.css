@@ -171,36 +171,47 @@ h1 {
     color: #ffffff !important; /* تغيير اللون الأبيض الساطع للون التايمر الأخضر الشيك */
     font-weight: bold;
 }
-
-/* شريط تبديل اللغة المدمج والنظيف */
+/* شريط تبديل اللغة الثنائي المتمركز في المنتصف */
 .top-nav-bar {
     display: flex;
     align-items: center;
-    justify-content: center; /* لتوسيط الزر داخل الشريط */
-    background-color: #232329; /* خلفية غامقة مثل الصورة التي أرسلتها */
-    padding: 6px 12px;
-    border-radius: 30px; /* حواف دائرية بالكامل */
-    width: fit-content; /* يأخذ حجم الزر بدقة ليصبح مدمجاً */
-    margin: 0 auto 20px auto; /* لتوسيط الشريط بأكمله فوق صندوق المهام */
+    justify-content: center;
+    background-color: #232329; /* خلفية الشريط الداكنة */
+    padding: 4px 8px;
+    border-radius: 30px; /* حواف دائرية بالكامل كالكبسولة */
+    width: fit-content;
+    margin: 0 auto 20px auto; /* لتوسيط الشريط تماماً فوق صندوق المهام */
+    cursor: pointer;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    user-select: none;
 }
 
-/* زر تبديل اللغة ذو الإطار المنقط الأنيق */
-.nav-lang-btn {
-    background: transparent;
-    color: #ffffff;
-    border: 2px dashed #4a90e2; /* إطار أزرق منقط جذاب */
-    padding: 5px 16px;
+/* خيارات اللغة داخل الشريط */
+.lang-option {
+    color: #88888e; /* لون رمادي خفيف للغة غير النشطة */
+    padding: 6px 16px;
     border-radius: 20px;
     font-weight: bold;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    font-size: 14px;
+    transition: all 0.3s ease;
 }
 
-.nav-lang-btn:hover {
-    background-color: rgba(74, 144, 226, 0.1);
-    border-style: solid; /* يتحول لإطار ثابت وناعم عند تمرير الماوس */
+/* الفاصل بين الكلمتين */
+.lang-separator {
+    color: #44444a;
+    margin: 0 4px;
+    font-weight: 300;
+}
+
+/* التنسيق الخاص باللغة النشطة حالياً (عربي أو إنجليزي) */
+.lang-option.active {
+    background-color: #4a90e2; /* خلفية زرقاء مميزة توضح اللغة الحالية */
+    color: #ffffff; /* نص أبيض واضح */
+    box-shadow: 0 2px 6px rgba(74, 144, 226, 0.3);
+}
+
+.top-nav-bar:hover .lang-option:not(.active) {
+    color: #cccccc; /* تفتيح بسيط عند تمرير الماوس للتفاعل */
 }
 
 
