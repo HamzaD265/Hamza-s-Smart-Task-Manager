@@ -10,11 +10,12 @@
 <body>
 
     <div class="app-container">
-        <!-- شريط مخصص لتبديل اللغة فقط يتوسط الصفحة -->
-        <div class="top-nav-bar">
-            <button id="lang-btn" class="nav-lang-btn" onclick="toggleLanguage()">English</button>
+            <!-- شريط تبديل لغة ثنائي في المنتصف -->
+        <div class="top-nav-bar" onclick="toggleLanguage()">
+            <span id="lang-ar" class="lang-option active">العربية</span>
+            <span class="lang-separator">|</span>
+            <span id="lang-en" class="lang-option">English</span>
         </div>
-
         
         <h1>منظم المهام الذكي 🚀</h1>
 
