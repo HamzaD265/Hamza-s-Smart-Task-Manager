@@ -149,10 +149,15 @@ h1 {
 }
 
 /* 2. إلغاء الأسهم الصغيرة المزعجة التي تظهر داخل خانة الأرقام */
+/* إخفاء الأسهم تماماً من جميع المتصفحات */
 .time-setter input::-webkit-outer-spin-button,
 .time-setter input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
+    -webkit-appearance: none !important;
     margin: 0;
+}
+
+.time-setter input[type="number"] {
+    -moz-appearance: textfield !important;
 }
 
 /* 3. إلغاء حركة "البكرة" المزعجة عند تحريك الماوس أو السهم داخل خانة الوقت */
