@@ -172,31 +172,29 @@ h1 {
     font-weight: bold;
 }
 
-/* تنسيق زر تبديل اللغة ومكانه */
+/* التنسيق الجديد لزر اللغة ليتوسط الصفحة فوق الصندوق */
 .lang-switch-container {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    z-index: 100;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+    width: 100%;
 }
 
 #lang-btn {
     background-color: #4f4f56;
     color: #ffffff;
     border: none;
-    padding: 8px 16px;
-    border-radius: 6px;
+    padding: 8px 20px;
+    border-radius: 20px;
     cursor: pointer;
     font-weight: bold;
-    transition: background 0.3s ease;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 #lang-btn:hover {
     background-color: #63636c;
+    transform: translateY(-2px);
 }
 
-/* عند التحويل للغة الإنجليزية ينعكس مكان الزر تلقائياً لتناسق الواجهة */
-body[style*="direction: ltr"] .lang-switch-container {
-    right: auto;
-    left: 20px;
-}
