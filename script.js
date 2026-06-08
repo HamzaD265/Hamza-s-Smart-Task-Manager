@@ -166,13 +166,17 @@ function toggleLanguage() {
     // التبديل بين اللغتين
     currentLang = currentLang === 'ar' ? 'en' : 'ar';
     
-    // تحديث نص زر اللغة والاتجاه العام للموقع
-    const langBtn = document.getElementById('lang-btn');
+    // تحديث الشكل النشط داخل شريط اللغة والاتجاه العام
+    const arOption = document.getElementById('lang-ar');
+    const enOption = document.getElementById('lang-en');
+    
     if (currentLang === 'en') {
-        langBtn.innerText = "العربية"; 
+        enOption.classList.add('active');
+        arOption.classList.remove('active');
         document.body.style.direction = "ltr";
     } else {
-        langBtn.innerText = "English";
+        arOption.classList.add('active');
+        enOption.classList.remove('active');
         document.body.style.direction = "rtl";
     }
 
@@ -192,4 +196,5 @@ function toggleLanguage() {
         document.querySelector('.status-bar p').innerHTML = `${translations[currentLang].statusText} <span id="task-count">${currentCount}</span>`;
     }
 }
+
 
