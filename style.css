@@ -158,6 +158,7 @@ h1 {
 
 .time-setter input[type="number"] {
     -moz-appearance: textfield !important;
+    width: 95px !important; /* أضفنا هذا السطر لإجبار الحقل على التوسع */
 }
 
 /* 3. إلغاء حركة "البكرة" المزعجة عند تحريك الماوس أو السهم داخل خانة الوقت */
