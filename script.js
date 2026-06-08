@@ -169,14 +169,14 @@ function toggleLanguage() {
     // تحديث نص زر اللغة والاتجاه العام للموقع
     const langBtn = document.getElementById('lang-btn');
     if (currentLang === 'en') {
-        langBtn.innerText = "العربية";
+        langBtn.innerText = "العربية"; 
         document.body.style.direction = "ltr";
     } else {
         langBtn.innerText = "English";
         document.body.style.direction = "rtl";
     }
 
-    // تحديث النصوص في الواجهة (تأكد من مطابقة الـ IDs مع ملف الـ HTML لديك)
+    // تحديث النصوص في الواجهة
     document.querySelector('.app-container h1').innerText = translations[currentLang].title;
     document.getElementById('task-title').placeholder = translations[currentLang].taskTitlePlaceholder;
     document.getElementById('task-desc').placeholder = translations[currentLang].taskDescPlaceholder;
@@ -185,8 +185,11 @@ function toggleLanguage() {
     document.getElementById('task-minutes').placeholder = translations[currentLang].minutesPlaceholder;
     document.getElementById('add-task-btn').innerText = translations[currentLang].addBtn;
     
-    // تحديث نص حالة المهام المتبقية
-    const statusSpan = document.getElementById('task-count').innerText;
-    document.querySelector('.status-bar p').innerHTML = `${translations[currentLang].statusText} <span id="task-count">${statusSpan}</span>`;
+    // تحديث نص حالة المهام المتبقية بشكل آمن
+    const statusCount = document.getElementById('task-count');
+    if (statusCount) {
+        const currentCount = statusCount.innerText;
+        document.querySelector('.status-bar p').innerHTML = `${translations[currentLang].statusText} <span id="task-count">${currentCount}</span>`;
+    }
 }
 
