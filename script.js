@@ -136,3 +136,57 @@ function createTaskCard(task) {
         }, 300);
     });
 }
+// قاموس النصوص باللغتين
+const translations = {
+    ar: {
+        title: "منظم المهام الذكي 🚀",
+        taskTitlePlaceholder: "عنوان المهمة الرئيسي...",
+        taskDescPlaceholder: "اكتب تفاصيل المهمة هنا...",
+        timerLabel: "اضبط مدة التايمر للعد التنازلي:",
+        hoursPlaceholder: "ساعة",
+        minutesPlaceholder: "دقيقة",
+        addBtn: "إضافة المهمة المتقدمة",
+        statusText: "المهام المتبقية: "
+    },
+    en: {
+        title: "Smart Task Manager 🚀",
+        taskTitlePlaceholder: "Main task title...",
+        taskDescPlaceholder: "Write task details here...",
+        timerLabel: "Set timer duration for countdown:",
+        hoursPlaceholder: "Hours",
+        minutesPlaceholder: "Minutes",
+        addBtn: "Add Advanced Task",
+        statusText: "Remaining Tasks: "
+    }
+};
+
+let currentLang = 'ar'; // اللغة الافتراضية للموقع
+
+function toggleLanguage() {
+    // التبديل بين اللغتين
+    currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    
+    // تحديث نص زر اللغة والاتجاه العام للموقع
+    const langBtn = document.getElementById('lang-btn');
+    if (currentLang === 'en') {
+        langBtn.innerText = "العربية";
+        document.body.style.direction = "ltr";
+    } else {
+        langBtn.innerText = "English";
+        document.body.style.direction = "rtl";
+    }
+
+    // تحديث النصوص في الواجهة (تأكد من مطابقة الـ IDs مع ملف الـ HTML لديك)
+    document.querySelector('.app-container h1').innerText = translations[currentLang].title;
+    document.getElementById('task-title').placeholder = translations[currentLang].taskTitlePlaceholder;
+    document.getElementById('task-desc').placeholder = translations[currentLang].taskDescPlaceholder;
+    document.querySelector('.time-setter label').innerText = translations[currentLang].timerLabel;
+    document.getElementById('task-hours').placeholder = translations[currentLang].hoursPlaceholder;
+    document.getElementById('task-minutes').placeholder = translations[currentLang].minutesPlaceholder;
+    document.getElementById('add-task-btn').innerText = translations[currentLang].addBtn;
+    
+    // تحديث نص حالة المهام المتبقية
+    const statusSpan = document.getElementById('task-count').innerText;
+    document.querySelector('.status-bar p').innerHTML = `${translations[currentLang].statusText} <span id="task-count">${statusSpan}</span>`;
+}
+
